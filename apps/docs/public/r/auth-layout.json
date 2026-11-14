@@ -1,0 +1,10 @@
+{
+  "name": "auth-layout",
+  "category": "layouts",
+  "file": "auth-layout.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "glass-card"
+  ],
+  "content": "import React from 'react';\nimport { GlassCard } from '../primitives/glass-card';\nimport { cn } from '../utils/cn';\n\nexport interface AuthLayoutProps {\n  title: string;\n  subtitle?: string;\n  logo?: React.ReactNode;\n  children: React.ReactNode;\n  footer?: React.ReactNode;\n  className?: string;\n}\n\nexport function AuthLayout({\n  title,\n  subtitle,\n  logo,\n  children,\n  footer,\n  className,\n}: AuthLayoutProps) {\n  return (\n    <div className=\"glass-ambient-canvas flex flex-col justify-center items-center min-h-screen p-4 sm:p-6 lg:p-8\">\n      <div className=\"w-full max-w-md space-y-6 relative z-10\">\n        {/* Brand Header */}\n        <div className=\"flex flex-col items-center text-center space-y-2\">\n          {logo && <div className=\"mb-2\">{logo}</div>}\n          <h2 className=\"text-2xl font-bold tracking-tight text-slate-900 dark:text-white\">\n            {title}\n          </h2>\n          {subtitle && (\n            <p className=\"text-xs sm:text-sm text-slate-500 dark:text-slate-400\">\n              {subtitle}\n            </p>\n          )}\n        </div>\n\n        {/* Glass Card Container (Layer 2) */}\n        <GlassCard\n          padding=\"lg\"\n          variant=\"default\"\n          glow=\"indigo\"\n          className={cn('shadow-xl', className)}\n        >\n          {children}\n        </GlassCard>\n\n        {/* Footer info / links */}\n        {footer && (\n          <div className=\"text-center text-xs text-slate-500 dark:text-slate-400\">\n            {footer}\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\n"
+}

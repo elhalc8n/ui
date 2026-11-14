@@ -1,0 +1,27 @@
+{
+  "name": "elhalc8n-ui",
+  "version": "0.1.0",
+  "description": "CLI for adding @elhalc8n/ui glassy components to your project (shadcn-style)",
+  "author": "elhalc8n",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "elhalc8n-ui": "./bin/index.js",
+    "@elhalc8n/ui": "./bin/index.js"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.7",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}
+

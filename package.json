@@ -12,8 +12,13 @@
     "dev:react": "npm run dev --workspace=apps/react-vite",
     "dev:next": "npm run dev --workspace=apps/nextjs-app",
     "dev:laravel": "npm run dev --workspace=apps/laravel-inertia",
+    "dev:cli": "npm run dev --workspace=packages/cli",
+    "build:registry": "node scripts/build-registry.mjs",
     "build:ui": "npm run build --workspace=@elhalc8n/ui",
+    "build:cli": "npm run build --workspace=packages/cli && cp packages/cli/bin/index.js packages/ui/bin/index.js",
     "build:docs": "npm run build --workspace=apps/docs",
+    "build:all": "npm run build:registry && npm run build:ui && npm run build:cli && npm run build:docs",
+    "cli": "node packages/cli/bin/index.js",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

@@ -28,13 +28,16 @@
 ```text
 ui/
 ├── packages/
-│   └── ui/                     # Core Package: @elhalc8n/ui
-│       ├── src/
-│       │   ├── primitives/     # GlassCard, GlassButton, GlassInput, etc.
-│       │   ├── navigation/     # AppSidebar, TopNavbar, CommandPalette
-│       │   ├── data-display/   # DataTable, StatMetricCard, ChartContainer
-│       │   ├── layouts/        # DashboardLayout, AuthLayout
-│       │   └── styles/         # glass-theme.css (Tokens & Mesh Gradients)
+│   ├── ui/                     # Core Package: @elhalc8n/ui
+│   │   ├── src/
+│   │   │   ├── primitives/     # GlassCard, GlassButton, GlassInput, etc.
+│   │   │   ├── navigation/     # AppSidebar, TopNavbar, CommandPalette
+│   │   │   ├── data-display/   # DataTable, StatMetricCard, ChartContainer
+│   │   │   ├── layouts/        # DashboardLayout, AuthLayout
+│   │   │   └── styles/         # glass-theme.css (Tokens & Mesh Gradients)
+│   └── cli/                    # CLI Package: elhalc8n-ui (shadcn-style generator)
+│       ├── bin/                # Standalone CLI binary
+│       └── src/                # init, add, list commands & registry
 ├── apps/
 │   ├── docs/                   # Interactive Documentation & Live Sandbox
 │   ├── react-vite/             # Admin Template: React SPA + Vite
@@ -42,6 +45,46 @@ ui/
 │   └── laravel-inertia/        # Admin Template: Laravel + Inertia.js (React)
 ├── tsconfig.base.json          # Shared strict TypeScript configuration
 └── package.json                # npm workspaces root configuration
+```
+
+---
+
+## shadcn-Style Quickstart (Zero Vendor Lock-in)
+
+Add beautiful glassmorphism components directly into your Next.js, Laravel, or React project using our CLI or by copying the source files:
+
+### 1. Initialize your project
+Run in the root of your Next.js, Laravel, or React Vite project:
+
+```bash
+npx @elhalc8n/ui init
+```
+
+The CLI automatically:
+- Detects your framework (`next`, `laravel`, or `react-vite`).
+- Generates `components.json` with framework-tailored path aliases (`@/components/ui` or `resources/js/components/ui`).
+- Injects 5-layer glassy styles (`glass-theme.css`) into your stylesheet.
+- Creates `cn.ts` utility and installs peer dependencies (`clsx`, `tailwind-merge`, `lucide-react`).
+
+### 2. Add components
+
+```bash
+# Add single or multiple components
+npx @elhalc8n/ui add glass-button glass-card stat-metric-card
+
+# Or install full templates & layouts
+npx @elhalc8n/ui add dashboard-layout data-table
+```
+
+### 3. Import & Use
+
+```tsx
+// Next.js & React (Vite)
+import { GlassButton } from "@/components/ui/glass-button";
+import { GlassCard } from "@/components/ui/glass-card";
+
+// Laravel Inertia (React)
+import { GlassButton } from "@/components/ui/glass-button"; // or resources/js/components/ui/glass-button
 ```
 
 ---

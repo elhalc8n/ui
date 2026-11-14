@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Send,
   MoreVertical,
+  Terminal,
 } from 'lucide-react';
 import {
   DashboardLayout,
@@ -38,6 +39,7 @@ import {
 } from '@elhalc8n/ui';
 import { ComponentPreview } from './components/component-preview';
 import { ThemeCustomizer } from './components/theme-customizer';
+import { InstallationGuide } from './components/installation-guide';
 
 export function App() {
   const [currentPath, setCurrentPath] = useState('/dashboard');
@@ -64,6 +66,18 @@ export function App() {
 
   // Nav sections for AppSidebar
   const navSections = [
+    {
+      title: 'Getting Started',
+      items: [
+        {
+          id: 'installation',
+          label: 'CLI & Installation',
+          href: '/installation',
+          icon: <Terminal className="w-4 h-4" />,
+          badge: 'shadcn',
+        },
+      ],
+    },
     {
       title: 'Dashboard',
       items: [
@@ -325,6 +339,9 @@ export function App() {
           </div>
         </div>
 
+        {/* shadcn-style Installation Guide */}
+        <InstallationGuide />
+
         {/* Metric Cards Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatMetricCard
@@ -430,7 +447,8 @@ export function App() {
             <ComponentPreview
               title="GlassButton Variants"
               description="Supports primary CTA, translucent glass, outline, ghost, danger, and loading states."
-              code={`import { GlassButton } from "@elhalc8n/ui";
+              cliCommand="npx @elhalc8n/ui add glass-button"
+              code={`import { GlassButton } from "@/components/ui/glass-button";
 
 <GlassButton variant="primary">Primary Action</GlassButton>
 <GlassButton variant="glass">Glass Surface</GlassButton>
@@ -461,7 +479,8 @@ export function App() {
             <ComponentPreview
               title="GlassBadge Variants"
               description="High-contrast status indicators with optional pulsating indicator dot."
-              code={`import { GlassBadge } from "@elhalc8n/ui";
+              cliCommand="npx @elhalc8n/ui add glass-badge"
+              code={`import { GlassBadge } from "@/components/ui/glass-badge";
 
 <GlassBadge variant="primary" withDot>In Progress</GlassBadge>
 <GlassBadge variant="success" withDot>Deployed</GlassBadge>
@@ -488,7 +507,9 @@ export function App() {
             <ComponentPreview
               title="Glass Inputs & Selects"
               description="Translucent form fields with crisp typography and subtle specular borders."
-              code={`import { GlassInput, GlassSelect } from "@elhalc8n/ui";
+              cliCommand="npx @elhalc8n/ui add glass-input glass-select"
+              code={`import { GlassInput } from "@/components/ui/glass-input";
+import { GlassSelect } from "@/components/ui/glass-select";
 
 <GlassInput label="Email Address" placeholder="alex@company.com" />
 <GlassSelect
@@ -520,7 +541,8 @@ export function App() {
             <ComponentPreview
               title="Glass Tabs"
               description="Segmented and pill tab switchers with smooth active states."
-              code={`import { GlassTabs } from "@elhalc8n/ui";
+              cliCommand="npx @elhalc8n/ui add glass-tabs"
+              code={`import { GlassTabs } from "@/components/ui/glass-tabs";
 
 <GlassTabs
   variant="segmented"

@@ -17,9 +17,14 @@
     "./styles": "./src/styles/glass-theme.css",
     "./styles.css": "./dist/glass-theme.css"
   },
+  "bin": {
+    "elhalc8n-ui": "./bin/index.js",
+    "@elhalc8n/ui": "./bin/index.js"
+  },
   "files": [
     "dist",
-    "src"
+    "src",
+    "bin"
   ],
   "scripts": {
     "build": "tsup",

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Copy, Check, Code, Eye } from 'lucide-react';
+import { Copy, Check, Code, Eye, Terminal } from 'lucide-react';
 import { GlassButton } from '@elhalc8n/ui';
 
 export interface FrameworkSnippets {
@@ -11,6 +11,7 @@ export interface FrameworkSnippets {
 export interface ComponentPreviewProps {
   title: string;
   description?: string;
+  cliCommand?: string;
   code: string | FrameworkSnippets;
   children: ReactNode;
 }
@@ -18,12 +19,14 @@ export interface ComponentPreviewProps {
 export function ComponentPreview({
   title,
   description,
+  cliCommand,
   code,
   children,
 }: ComponentPreviewProps) {
   const [activeView, setActiveView] = useState<'preview' | 'code'>('preview');
   const [selectedFramework, setSelectedFramework] = useState<'react' | 'next' | 'inertia'>('react');
-  const [copied, setCopied] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedCli, setCopiedCli] = useState(false);
 
   const isMultiFramework = typeof code === 'object';
 
@@ -31,10 +34,17 @@ export function ComponentPreview({
     ? code[selectedFramework] || code.react || ''
     : code;
 
-  const handleCopy = () => {
+  const handleCopyCode = () => {
     navigator.clipboard.writeText(currentCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2000);
+  };
+
+  const handleCopyCli = () => {
+    if (!cliCommand) return;
+    navigator.clipboard.writeText(cliCommand);
+    setCopiedCli(true);
+    setTimeout(() => setCopiedCli(false), 2000);
   };
 
   return (
@@ -51,7 +61,25 @@ export function ComponentPreview({
             </p>
           )}
         </div>
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
+          {/* CLI Command Chip */}
+          {cliCommand && (
+            <button
+              type="button"
+              onClick={handleCopyCli}
+              title="Copy CLI command"
+              className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-lg bg-slate-950/80 text-slate-300 border border-white/10 hover:border-indigo-500/50 hover:text-white transition-all shadow-xs"
+            >
+              <Terminal className="w-3 h-3 text-indigo-400" />
+              <span className="truncate max-w-[180px] sm:max-w-none">{cliCommand}</span>
+              {copiedCli ? (
+                <Check className="w-3 h-3 text-emerald-400 shrink-0 ml-1" />
+              ) : (
+                <Copy className="w-3 h-3 opacity-60 hover:opacity-100 shrink-0 ml-1" />
+              )}
+            </button>
+          )}
+
           {/* Toggle Preview / Code */}
           <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200/60 dark:border-white/10">
             <button
@@ -80,19 +108,19 @@ export function ComponentPreview({
             </button>
           </div>
 
-          {/* Copy Button */}
+          {/* Copy Code Button */}
           <GlassButton
             variant="ghost"
             size="xs"
-            onClick={handleCopy}
+            onClick={handleCopyCode}
             className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
           >
-            {copied ? (
+            {copiedCode ? (
               <Check className="w-3.5 h-3.5 text-emerald-500" />
             ) : (
               <Copy className="w-3.5 h-3.5" />
             )}
-            <span className="ml-1 text-[11px]">{copied ? 'Copied' : 'Copy'}</span>
+            <span className="ml-1 text-[11px]">{copiedCode ? 'Copied' : 'Copy Code'}</span>
           </GlassButton>
         </div>
       </div>
